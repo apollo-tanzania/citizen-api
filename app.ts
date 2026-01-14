@@ -78,10 +78,24 @@ const runningMessage = `Server running at http://localhost:${port}`;
 app.get('/', (req: express.Request, res: express.Response) => {
     res.status(200).send(runningMessage)
 });
-export default server.listen(port, () => {
-    routes.forEach((route: CommonRoutesConfig) => {
-        debugLog(`Routes configured for ${route.getName()}`);
-    });
-    console.log(runningMessage);
-    dataSeeder();
-});
+
+const startServer = async () => {
+    try {
+        // Run the seeder safely
+        await dataSeeder();
+        console.log('Database seeding completed');
+
+        // Start the server
+        server.listen(port, () => {
+            routes.forEach((route: CommonRoutesConfig) => {
+                debugLog(`Routes configured for ${route.getName()}`);
+            });
+            console.log(runningMessage);
+        });
+    } catch (err) {
+        console.error('Server failed to start', err);
+        process.exit(1);
+    }
+};
+
+startServer();
