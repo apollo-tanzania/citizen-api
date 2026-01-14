@@ -281,29 +281,6 @@ const imeiList = [
 
 const dataSeeder = async () => {
 
-    // User.db.dropCollection("users")
-    // Station.db.dropCollection("stations")
-    // StolenPhoneModel.db.dropDatabase();
-    // Permission.db.dropCollection("permissions")
-    // console.log(Permission.db.collections)
-    // StolenPhone.db.dropCollection("stolenphones")
-    // Report.db.dropCollection("reports")
-    // Imei.db.dropCollection("imeis")
-
-    // StolenPhone.countDocuments((err: Error, count: number) => {
-    //     if (!err && count !== 0) {
-    //         StolenPhone.db.dropCollection("stolenphones")
-    //     }
-    // })
-
-    // Report.countDocuments((err: Error, count: number) => {
-    //     if (!err && count !== 0) {
-    //         Report.db.dropCollection("reports")
-    //     }
-    // })
-
-    // return
-
     Imei.countDocuments()
         .then(count => {
             if (count === 0) {

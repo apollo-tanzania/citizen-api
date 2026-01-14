@@ -29,7 +29,9 @@ class MongooseService {
     connectWithRetry = () => {
         log('Attempting MongoDB connection (will retry if needed)');
         mongoose
-            .connect('mongodb://localhost:27017/api-db-imeis', this.mongooseOptions)
+            // .connect('mongodb://localhost:27017/api-db-imeis', this.mongooseOptions)
+            // .connect('mongodb://mongo:27017/api-db-imeis', this.mongooseOptions)
+            .connect(process.env.MONGODB_URL || 'mongodb://localhost:27017/citizen', this.mongooseOptions)
             .then(() => {
                 log('MongoDB is connected');
 
